@@ -1,0 +1,416 @@
+/* ============================================
+   Reset y Variables
+   ============================================ */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+:root {
+	--primary-color: #2196F3;
+	--secondary-color: #667eea;
+	--success-color: #4CAF50;
+	--danger-color: #f44336;
+	--warning-color: #ff9800;
+	--bg-color: #f5f7fa;
+	--card-bg: #ffffff;
+	--text-primary: #2c3e50;
+	--text-secondary: #7f8c8d;
+	--border-color: #e1e8ed;
+	--shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	--shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	background: var(--bg-color);
+	color: var(--text-primary);
+	line-height: 1.6;
+}
+
+.container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.header {
+	background: linear-gradient(135deg, #3658f3 0%, #4ba29e 100%);
+	color: white;
+	padding: 1.5rem 0;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.header .container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.header h1 {
+	font-size: 1.8rem;
+	font-weight: 700;
+}
+
+.status-badge {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: rgba(255, 255, 255, 0.2);
+	padding: 0.5rem 1rem;
+	border-radius: 50px;
+	backdrop-filter: blur(10px);
+}
+
+.status-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #4CAF50;
+	animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.5;
+	}
+}
+
+/* ============================================
+   Dashboard
+   ============================================ */
+.dashboard {
+	padding: 2rem 0;
+	min-height: calc(100vh - 200px);
+}
+
+/* ============================================
+   Status Cards
+   ============================================ */
+.status-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 1.5rem;
+	margin-bottom: 2rem;
+}
+
+.card {
+	background: var(--card-bg);
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	transition: all 0.3s ease;
+}
+
+.card:hover {
+	box-shadow: var(--shadow-hover);
+	transform: translateY(-4px);
+}
+
+.status-card {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	padding: 1.5rem;
+}
+
+.card-icon {
+	width: 70px;
+	height: 70px;
+	border-radius: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 2rem;
+	flex-shrink: 0;
+}
+
+.card-content {
+	flex: 1;
+}
+
+.card-content h3 {
+	font-size: 0.9rem;
+	color: var(--text-secondary);
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.card-value {
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: var(--text-primary);
+	margin-bottom: 0.25rem;
+}
+
+.card-label {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+}
+
+/* ============================================
+   Update Info
+   ============================================ */
+.update-info {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1rem;
+	background: var(--card-bg);
+	border-radius: 12px;
+	margin-bottom: 2rem;
+	box-shadow: var(--shadow);
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.update-info span {
+	color: var(--text-secondary);
+	font-size: 0.9rem;
+}
+
+.btn-refresh {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border: none;
+	padding: 0.6rem 1.5rem;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 0.9rem;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.btn-refresh:hover {
+	transform: scale(1.05);
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-refresh:active {
+	transform: scale(0.98);
+}
+
+/* ============================================
+   Charts Section
+   ============================================ */
+.charts-section {
+	margin-bottom: 2rem;
+}
+
+.charts-section h2 {
+	font-size: 1.8rem;
+	margin-bottom: 1.5rem;
+	color: var(--text-primary);
+}
+
+.charts-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+	gap: 1.5rem;
+}
+
+.chart-card {
+	padding: 1.5rem;
+}
+
+.chart-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 1rem;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.chart-header h3 {
+	font-size: 1.1rem;
+	color: var(--text-primary);
+}
+
+.chart-badge {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	padding: 0.25rem 0.75rem;
+	border-radius: 20px;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.chart-container {
+	position: relative;
+	height: 300px;
+}
+
+/* ============================================
+   iFrame Section
+   ============================================ */
+.iframe-section {
+	margin-top: 2rem;
+}
+
+.iframe-section h2 {
+	font-size: 1.8rem;
+	margin-bottom: 1rem;
+	color: var(--text-primary);
+}
+
+.iframe-toggle {
+	margin-bottom: 1.5rem;
+}
+
+.btn-toggle {
+	background: var(--card-bg);
+	color: var(--text-primary);
+	border: 2px solid var(--border-color);
+	padding: 0.6rem 1.5rem;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 0.9rem;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.btn-toggle:hover {
+	border-color: var(--primary-color);
+	color: var(--primary-color);
+}
+
+.iframe-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+	gap: 1.5rem;
+}
+
+.iframe-grid .card {
+	padding: 1rem;
+}
+
+.iframe-grid h3 {
+	font-size: 1rem;
+	margin-bottom: 0.75rem;
+	color: var(--text-primary);
+}
+
+.iframe-grid iframe {
+	border-radius: 8px;
+	width: 100%;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+	background: var(--card-bg);
+	padding: 1.5rem 0;
+	text-align: center;
+	color: var(--text-secondary);
+	border-top: 1px solid var(--border-color);
+	margin-top: 3rem;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 1024px) {
+	.charts-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.iframe-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 768px) {
+	.header h1 {
+		font-size: 1.4rem;
+	}
+
+	.status-cards {
+		grid-template-columns: 1fr;
+	}
+
+	.card-value {
+		font-size: 2rem;
+	}
+
+	.chart-container {
+		height: 250px;
+	}
+
+	.update-info {
+		flex-direction: column;
+		text-align: center;
+	}
+}
+
+@media (max-width: 480px) {
+	.header .container {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.status-card {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.card-icon {
+		width: 60px;
+		height: 60px;
+		font-size: 1.5rem;
+	}
+
+	.charts-grid {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+}
+
+/* ============================================
+   Animaciones
+   ============================================ */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.card {
+	animation: fadeIn 0.5s ease;
+}
+
+/* Estados de ocupación */
+.occupied {
+	background: linear-gradient(135deg, #f44336 0%, #e91e63 100%) !important;
+}
+
+.free {
+	background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%) !important;
+}
+
+.loading {
+	background: linear-gradient(135deg, #9E9E9E 0%, #757575 100%) !important;
+}
